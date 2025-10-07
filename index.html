@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENG / BASILIOUS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0f1724, #071028);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    /* الصفحات */
+    .page {
+      display: none;
+      animation: fade 0.6s ease;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* العناوين */
+    header h1 {
+      font-size: 2em;
+      color: #3b82f6;
+    }
+
+    .welcome {
+      color: #94a3b8;
+      margin-bottom: 40px;
+      font-size: 1.1em;
+    }
+
+    /* الكروت */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .alert {
+      border-left: 6px solid #ff4d4f;
+    }
+
+    .card h2 {
+      color: #60a5fa;
+    }
+
+    /* النص العربي */
+    .arabic {
+      margin: 20px 0;
+      font-size: 1.1em;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    /* الأزرار */
+    .btn, #saveBtn {
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover, #saveBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    /* الفوتر */
+    footer {
+      margin-top: 30px;
+      color: #94a3b8;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الصفحة الأولى -->
+    <div id="home" class="page active">
+      <header>
+        <h1>ENG / BASILIOUS</h1>
+        <p class="welcome">Welcome everyone</p>
+      </header>
+
+      <main>
+        <div class="card">
+          <h2>Hello 👋</h2>
+          <p>Click below to view the important message.</p>
+          <button id="goToMessage" class="btn">Go to message</button>
+        </div>
+      </main>
+
+      <footer>
+        <p>© <span id="year1"></span> Basilious</p>
+      </footer>
+    </div>
+
+    <!-- الصفحة الثانية -->
+    <div id="message" class="page">
+      <header>
+        <h1>📢 رسالة هامة</h1>
+      </header>
+
+      <main>
+        <div class="card alert" dir="rtl">
+          <h2>تم سرقة الحسابات</h2>
+          <p class="arabic">
+            لقد تم سرقة الواتس والفيس بوك والصور والايميل بواسطة البشمهندس باسيليوس
+          </p>
+          <button id="saveBtn">💾 حفظ الرسالة</button><br><br>
+          <button id="backHome" class="btn">العودة للرئيسية</button>
+        </div>
+      </main>
+
+      <footer>
+        <p>© <span id="year2"></span> Basilious</p>
+      </footer>
+    </div>
+
+    <!-- ملف الصوت -->
+    <audio id="welcomeSound" autoplay>
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_bfef4e14a2.mp3?filename=soft-intro-11279.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    // تحديث السنة تلقائيًا
+    document.getElementById("year1").textContent = new Date().getFullYear();
+    document.getElementById("year2").textContent = new Date().getFullYear();
+
+    // التبديل بين الصفحتين
+    const homePage = document.getElementById("home");
+    const messagePage = document.getElementById("message");
+
+    document.getElementById("goToMessage").addEventListener("click", () => {
+      homePage.classList.remove("active");
+      messagePage.classList.add("active");
+    });
+
+    document.getElementById("backHome").addEventListener("click", () => {
+      messagePage.classList.remove("active");
+      homePage.classList.add("active");
+    });
+
+    // تشغيل الصوت الترحيبي عند فتح الصفحة
+    window.addEventListener("load", () => {
+      const audio = document.getElementById("welcomeSound");
+      audio.volume = 0.4;
+      audio.play().catch(() => {
+        console.log("Auto-play blocked — user must interact first");
+      });
+    });
+
+    // حفظ الرسالة كملف نصي
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const text =
+        "لقد تم سرقة الواتس والفيس بوك والصور والايميل بواسطة البشمهندس باسيليوس";
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "basilious-message.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
